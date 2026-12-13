@@ -76,6 +76,6 @@ onMounted(async () => {
   <div>
     this is a static page, so each client has access to the X-Wing private key in order to decrypt the blog posts.
     <br></br>
-    the only intention with adding the "post quantum algorithm" here is fun and to show off the potential of Rust in the browser
+    the only intention with adding the "post quantum algorithm" here is fun and to make use of Rust in the browser.
   </div>
 </template>
