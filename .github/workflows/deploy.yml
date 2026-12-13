@@ -23,6 +23,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Rust (with wasm32 target)
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install wasm-pack (fast, pre-built binary)
+        uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: 'latest'
+
+      - name: Run Rust/WASM build script
+        run: |
+          chmod +x wasm/build.sh
+          ./wasm/build.sh
     
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
