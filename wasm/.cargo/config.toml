@@ -1,0 +1,16 @@
+[build]
+target = "wasm32-unknown-unknown"
+
+[target.wasm32-unknown-unknown]
+rustflags = [
+    "-C",
+    "target-feature=+bulk-memory-opt,+call-indirect-overlong,+fp16,+multimemory,+relaxed-atomics,+bulk-memory,+mutable-globals,+simd128,+multivalue,+reference-types,+sign-ext,+nontrapping-fptoint,+relaxed-simd,+tail-call,+gc,+extended-const",
+    "-Z",
+    "location-detail=none",
+    "-Z",
+    "trap-unreachable",
+    "--cfg=web_sys_unstable_apis",
+]
+
+[unstable]
+build-std = ["std", "panic_abort"]

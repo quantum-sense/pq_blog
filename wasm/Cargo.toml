@@ -1,0 +1,22 @@
+[package]
+name = "blog-crypto"
+version = "0.1.0"
+edition = "2021"
+description = "WASM crypto layer for the blog(XWing + ChaCha20Blake3)"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+# Pure-Rust X-Wing building blocks (pqcrypto-kyber needs clang for wasm, so we
+# implement the X-Wing combiner ourselves, spec-identical to the `xwing-kem` crate)
+ml-kem = "0.3"
+x25519-dalek = { version = "3", features = ["getrandom", "static_secrets"] }
+sha3 = "0.11"
+chacha20-blake3 = "0.10"
+# getrandom 0.4 needs `wasm_js` for wasm32-unknown-unknown (crypto.getRandomValues),
+# and `sys_rng` for the SysRng type used by ml-kem/x25519-dalek.
+getrandom = { version = "0.4", features = ["wasm_js", "sys_rng"] }
