@@ -39,8 +39,10 @@ jobs:
 
       - name: Run Rust/WASM build script
         run: |
-          chmod +x wasm/build.sh
-          ./wasm/build.sh
+          cd wasm
+          chmod +x build.sh
+          ./build.sh
+          cd ..
     
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
